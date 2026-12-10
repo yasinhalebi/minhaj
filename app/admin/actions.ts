@@ -69,6 +69,26 @@ export async function updateMaterial(formData: FormData) {
   redirect(`/admin/materials/${id}?saved=1`);
 }
 
+export async function saveMaterialThumbnail(materialId: string, assetPath: string) {
+  await requireAdmin();
+  const client = createSupabaseAdminClient();
+  if (!client || !/^[0-9a-f-]{36}$/i.test(materialId) || assetPath !== `materials/${materialId}/cover`) {
+    return { ok: false, message: "تعذر اعتماد مسار الصورة." };
+  }
+
+  const { data: files, error: listError } = await client.storage.from("site-assets").list(`materials/${materialId}`, { limit: 20, search: "cover" });
+  if (listError || !files?.some((file) => file.name === "cover" && ["image/jpeg", "image/png", "image/webp", "image/avif"].includes(String(file.metadata?.mimetype)))) {
+    return { ok: false, message: "لم نعثر على صورة صالحة في مساحة الملفات." };
+  }
+
+  const { data: publicAsset } = client.storage.from("site-assets").getPublicUrl(assetPath);
+  const { error } = await client.from("materials").update({ thumbnail_url: publicAsset.publicUrl }).eq("id", materialId);
+  if (error) return { ok: false, message: "رُفعت الصورة لكن تعذر ربطها بالمادة." };
+  revalidatePath("/", "layout");
+  revalidatePath(`/admin/materials/${materialId}`);
+  return { ok: true, url: publicAsset.publicUrl, message: "تم تحديث صورة الغلاف." };
+}
+
 export async function markMaterialReviewed(formData: FormData) {
   await requireAdmin();
   const client = createSupabaseAdminClient();

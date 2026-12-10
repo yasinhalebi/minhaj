@@ -4,6 +4,7 @@ import { ArrowRight, Check, ExternalLink, Save, Tag } from "lucide-react";
 import { markMaterialReviewed, publishMaterial, updateMaterial, updateSeriesLessonsStatus } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { ThumbnailUploader } from "@/app/admin/(protected)/materials/[id]/thumbnail-uploader";
 
 const statusLabels: Record<string, string> = { imported: "مستورد", reviewed: "مراجَع", published: "منشور", hidden: "مخفي" };
 
@@ -14,7 +15,7 @@ export default async function AdminMaterialEditorPage({ params, searchParams }: 
   if (!supabase || !/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
   const { data: material, error } = await supabase.from("materials")
-    .select("id,slug,title,kind,status,short_description,description,source_url,youtube_playlist_id,lessons(id,title,status,sort_order)")
+    .select("id,slug,title,kind,status,short_description,description,source_url,youtube_playlist_id,thumbnail_url,lessons(id,title,status,sort_order)")
     .eq("id", id)
     .maybeSingle();
   if (error || !material) notFound();
@@ -34,6 +35,7 @@ export default async function AdminMaterialEditorPage({ params, searchParams }: 
       </section>
 
       {search.saved === "1" ? <p aria-live="polite" className="admin-success-banner"><Check aria-hidden="true" size={17} />حُفظت التغييرات.</p> : null}
+      <ThumbnailUploader currentUrl={material.thumbnail_url} materialId={material.id} />
       <form action={updateMaterial} className="admin-editor-form">
         <input name="id" type="hidden" value={material.id} />
         <label className="admin-field"><span>العنوان</span><input defaultValue={material.title} maxLength={240} name="title" required /></label>
