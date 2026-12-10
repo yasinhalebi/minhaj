@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
@@ -57,6 +58,7 @@ export function AdminLoginForm({ accessError = false }: { accessError?: boolean 
         <span>{pending ? "جارٍ التحقق…" : "دخول آمن"}</span>
         <ArrowLeft aria-hidden="true" size={18} />
       </button>
+      <Link className="admin-forgot-link" href="/admin/forgot-password">نسيت كلمة المرور؟</Link>
     </form>
   );
 }

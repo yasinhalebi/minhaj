@@ -1003,6 +1003,11 @@ a:focus-visible {
 .admin-password-toggle:hover { color: #78e5bf; }
 .admin-form-error { margin: 0; color: #ffb3aa; font-size: 11px; }
 .admin-login-submit { width: 100%; justify-content: space-between; margin-block-start: 5px; }
+.admin-forgot-link { justify-self: center; margin-block-start: 0; color: rgb(120 229 191 / 82%); font-size: 10px; }
+.admin-forgot-link:hover,.admin-reset-back:hover { color: #b4f4d5; }
+.admin-reset-back { display: flex; align-items: center; justify-content: center; gap: 6px; margin-block-start: 18px; color: rgb(235 250 243 / 70%); font-size: 10px; }
+.admin-reset-wait { display: flex; min-height: 100px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgb(235 250 243 / 66%); font-size: 11px; text-align: center; }
+.admin-reset-wait a { color: #78e5bf; }
 .admin-login-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 24px 0 0; color: rgb(235 250 243 / 44%); font-size: 10px; }
 .admin-login-footer { position: absolute; inset-block-end: 17px; margin: 0; color: rgb(235 250 243 / 38%); font-size: 10px; }
 .admin-login-footer span { padding-inline: 4px; color: #69e2b6; }
