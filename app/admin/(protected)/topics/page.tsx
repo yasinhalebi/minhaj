@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Hash, Plus } from "lucide-react";
 import { createTopic, updateTopic } from "@/app/admin/actions";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -26,7 +27,7 @@ export default async function AdminTopicsPage({ searchParams }: { searchParams: 
         <label className="admin-field"><span>الرابط</span><input defaultValue={topic.slug} dir="ltr" maxLength={160} name="slug" required /></label>
         <label className="admin-field"><span>وصف اختياري</span><textarea defaultValue={topic.description ?? ""} maxLength={2000} name="description" rows={2} /></label>
         {admin.role === "manager" ? <label className="admin-field"><span>الحالة</span><select defaultValue={topic.status} name="status"><option value="imported">مستورد</option><option value="reviewed">مراجَع</option><option value="published">منشور</option><option value="hidden">مخفي</option></select></label> : null}
-        <button className="admin-button admin-button-secondary" type="submit"><Check aria-hidden="true" size={16} />حفظ الموضوع</button>
+        <PendingSubmitButton className="admin-button admin-button-secondary" pendingText="جارٍ الحفظ…"><Check aria-hidden="true" size={16} />حفظ الموضوع</PendingSubmitButton>
       </form>)}</section>
       <section className="admin-new-topic">
         <div><p className="admin-kicker">توسيع التصنيف</p><h2>إضافة موضوع</h2><p>استخدم رابطًا قصيرًا وفريدًا بحروف عربية أو لاتينية.</p></div>
@@ -35,7 +36,7 @@ export default async function AdminTopicsPage({ searchParams }: { searchParams: 
           <label className="admin-field"><span>الرابط المختصر</span><input dir="ltr" maxLength={160} name="slug" pattern="[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*" placeholder="tarikh-alhadara" required /></label>
           <label className="admin-field"><span>وصف مختصر</span><textarea maxLength={2000} name="description" rows={2} /></label>
           {admin.role === "manager" ? <label className="admin-field admin-inline-check"><input name="status" type="checkbox" value="published" /><span>نشر الموضوع فورًا</span></label> : null}
-          <button className="admin-button admin-button-primary" type="submit"><Plus aria-hidden="true" size={17} />إضافة الموضوع</button>
+          <PendingSubmitButton className="admin-button admin-button-primary" pendingText="جارٍ الإضافة…"><Plus aria-hidden="true" size={17} />إضافة الموضوع</PendingSubmitButton>
         </form>
       </section>
     </>

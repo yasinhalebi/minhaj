@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check, ExternalLink, Save } from "lucide-react";
 import { markLessonReviewed, updateLesson } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const statusLabels: Record<string, string> = { imported: "مستورد", reviewed: "مراجَع", published: "منشور", hidden: "مخفي" };
@@ -32,7 +33,7 @@ export default async function AdminLessonEditorPage({ params, searchParams }: { 
         <label className="admin-field"><span>ملخص الحلقة</span><textarea defaultValue={lesson.summary ?? ""} maxLength={12000} name="summary" rows={8} /></label>
         <label className="admin-field admin-readonly-field"><span>معرّف YouTube</span><input dir="ltr" readOnly value={lesson.youtube_video_id} /></label>
         {admin.role === "manager" ? <label className="admin-field"><span>حالة النشر</span><select defaultValue={lesson.status} name="status"><option value="imported">مستورد</option><option value="reviewed">مراجَع</option><option value="published">منشور</option><option value="hidden">مخفي</option></select></label> : null}
-        <div className="admin-form-actions"><button className="admin-button admin-button-primary" type="submit"><Save aria-hidden="true" size={17} />حفظ التغييرات</button>{admin.role === "editor" && lesson.status !== "reviewed" ? <button className="admin-button admin-button-secondary" formAction={markLessonReviewed}><Check aria-hidden="true" size={17} />اعتماد المراجعة</button> : null}</div>
+        <div className="admin-form-actions"><PendingSubmitButton className="admin-button admin-button-primary" pendingText="جارٍ حفظ التغييرات…"><Save aria-hidden="true" size={17} />حفظ التغييرات</PendingSubmitButton>{admin.role === "editor" && lesson.status !== "reviewed" ? <PendingSubmitButton className="admin-button admin-button-secondary" formAction={markLessonReviewed} pendingText="جارٍ اعتماد المراجعة…"><Check aria-hidden="true" size={17} />اعتماد المراجعة</PendingSubmitButton> : null}</div>
       </form>
     </>
   );

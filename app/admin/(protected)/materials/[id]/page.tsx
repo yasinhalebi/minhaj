@@ -5,6 +5,7 @@ import { markMaterialReviewed, publishMaterial, updateMaterial, updateSeriesLess
 import { requireAdmin } from "@/lib/admin/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { ThumbnailUploader } from "@/app/admin/(protected)/materials/[id]/thumbnail-uploader";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 const statusLabels: Record<string, string> = { imported: "مستورد", reviewed: "مراجَع", published: "منشور", hidden: "مخفي" };
 
@@ -45,14 +46,14 @@ export default async function AdminMaterialEditorPage({ params, searchParams }: 
         <fieldset className="admin-topic-picker"><legend><Tag aria-hidden="true" size={16} /> الموضوعات المرتبطة</legend><div>{(topics ?? []).map((topic) => <label className="admin-topic-option" key={topic.id}><input defaultChecked={selectedTopicIds.has(topic.id)} name="topic_id" type="checkbox" value={topic.id} /><span>{topic.name}</span><small>{topic.status === "published" ? "منشور" : "داخلي"}</small></label>)}</div></fieldset>
         {admin.role === "manager" ? <label className="admin-field"><span>حالة النشر</span><select defaultValue={material.status} name="status"><option value="imported">مستورد</option><option value="reviewed">مراجَع</option><option value="published">منشور</option><option value="hidden">مخفي</option></select></label> : null}
         <div className="admin-form-actions">
-          <button className="admin-button admin-button-primary" type="submit"><Save aria-hidden="true" size={17} />حفظ التغييرات</button>
-          {admin.role === "editor" && material.status !== "reviewed" ? <button className="admin-button admin-button-secondary" formAction={markMaterialReviewed}><Check aria-hidden="true" size={17} />اعتماد المراجعة</button> : null}
-          {admin.role === "manager" && material.status !== "published" ? <button className="admin-button admin-button-secondary" formAction={publishMaterial}><Check aria-hidden="true" size={17} />نشر المادة</button> : null}
+          <PendingSubmitButton className="admin-button admin-button-primary" pendingText="جارٍ حفظ التغييرات…"><Save aria-hidden="true" size={17} />حفظ التغييرات</PendingSubmitButton>
+          {admin.role === "editor" && material.status !== "reviewed" ? <PendingSubmitButton className="admin-button admin-button-secondary" formAction={markMaterialReviewed} pendingText="جارٍ اعتماد المراجعة…"><Check aria-hidden="true" size={17} />اعتماد المراجعة</PendingSubmitButton> : null}
+          {admin.role === "manager" && material.status !== "published" ? <PendingSubmitButton className="admin-button admin-button-secondary" formAction={publishMaterial} pendingText="جارٍ النشر…"><Check aria-hidden="true" size={17} />نشر المادة</PendingSubmitButton> : null}
         </div>
       </form>
 
       {material.kind === "series" ? <section className="admin-lessons-section"><div className="admin-section-heading"><div><p className="admin-kicker">محتوى السلسلة</p><h2>الحلقات <small>{lessons.length}</small></h2></div></div>
-        {admin.role === "manager" ? <form action={updateSeriesLessonsStatus} className="admin-bulk-actions"><input name="series_id" type="hidden" value={material.id} /><span>إجراء جماعي على جميع الحلقات</span><button className="admin-button admin-button-secondary" name="status" type="submit" value="published">نشر كل الحلقات</button><button className="admin-button admin-button-quiet" name="status" type="submit" value="hidden">إخفاء الكل</button></form> : null}
+        {admin.role === "manager" ? <form action={updateSeriesLessonsStatus} className="admin-bulk-actions"><input name="series_id" type="hidden" value={material.id} /><span>إجراء جماعي على جميع الحلقات</span><PendingSubmitButton className="admin-button admin-button-secondary" name="status" pendingText="جارٍ النشر…" value="published">نشر كل الحلقات</PendingSubmitButton><PendingSubmitButton className="admin-button admin-button-quiet" name="status" pendingText="جارٍ التحديث…" value="hidden">إخفاء الكل</PendingSubmitButton></form> : null}
         <ol className="admin-lesson-list">{lessons.map((lesson) => <li key={lesson.id}><span className="admin-lesson-number">{lesson.sort_order + 1}</span><Link href={`/admin/materials/${id}/lessons/${lesson.id}`}>{lesson.title}</Link><span className={`admin-status-badge status-badge-${lesson.status}`}>{statusLabels[lesson.status] ?? lesson.status}</span></li>)}</ol></section> : null}
     </>
   );

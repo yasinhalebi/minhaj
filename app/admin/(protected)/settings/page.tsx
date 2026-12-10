@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Save, Settings2 } from "lucide-react";
 import { updateSiteSettings } from "@/app/admin/actions";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -22,7 +23,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
       <form action={updateSiteSettings} className="admin-editor-form admin-settings-form">
         <label className="admin-field"><span>اسم الموقع</span><input defaultValue={siteName} maxLength={120} name="site_name" required /></label>
         <label className="admin-field"><span>الشعار النصي</span><input defaultValue={tagline} maxLength={240} name="site_tagline" required /></label>
-        <button className="admin-button admin-button-primary" type="submit"><Save aria-hidden="true" size={17} />حفظ الإعدادات</button>
+        <PendingSubmitButton className="admin-button admin-button-primary" pendingText="جارٍ حفظ الإعدادات…"><Save aria-hidden="true" size={17} />حفظ الإعدادات</PendingSubmitButton>
       </form>
     </>
   );
