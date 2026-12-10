@@ -27,11 +27,12 @@ export default async function AdminManagersPage({ searchParams }: { searchParams
         <span className="admin-staff-copy"><strong>{user.email}</strong><small>{user.user_id === actor.userId ? "حسابك" : "مشرف منهاج"}</small></span>
         <form action={updateAdminMembership} className="admin-staff-controls">
           <input name="user_id" type="hidden" value={user.user_id} />
-          <input name="is_active" type="hidden" value={user.is_active ? "false" : "true"} />
-          <select aria-label="دور المشرف" defaultValue={user.admin_role} name="admin_role"><option value="manager">مدير</option><option value="editor">محرر</option></select>
-          <button className={`admin-button ${user.is_active ? "admin-button-secondary" : "admin-button-primary"}`} type="submit">{user.is_active ? "تعطيل" : "تفعيل"}</button>
+          <input name="is_active" type="hidden" value={String(user.is_active)} />
+          <select aria-label="دور المشرف" defaultValue={user.admin_role} disabled={user.user_id === actor.userId} name="admin_role"><option value="manager">مدير</option><option value="editor">محرر</option></select>
+          <button className="admin-button admin-button-secondary" disabled={user.user_id === actor.userId} type="submit">حفظ الدور</button>
         </form>
         <span className={`admin-status-badge ${user.is_active ? "status-badge-published" : "status-badge-hidden"}`}>{user.is_active ? "نشط" : "معطّل"}</span>
+        <form action={updateAdminMembership} className="admin-staff-toggle"><input name="user_id" type="hidden" value={user.user_id} /><input name="admin_role" type="hidden" value={user.admin_role} /><input name="is_active" type="hidden" value={String(!user.is_active)} /><button className={`admin-button ${user.is_active ? "admin-button-quiet" : "admin-button-secondary"}`} disabled={user.user_id === actor.userId} type="submit">{user.is_active ? "تعطيل" : "تفعيل"}</button></form>
       </article>)}</section>
 
       <section className="admin-invite-panel">
