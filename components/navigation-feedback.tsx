@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { LoaderCircle } from "lucide-react";
 
 export function NavigationFeedback() {
   const pathname = usePathname();
@@ -62,5 +61,5 @@ export function NavigationFeedback() {
   }, []);
 
   if (!visible) return null;
-  return <div aria-live="polite" className="navigation-feedback" role="status"><LoaderCircle aria-hidden="true" className="navigation-feedback-spinner" size={15} /><span>جارٍ التحميل</span><i /></div>;
+  return <div aria-live="polite" className="navigation-feedback" role="status"><span aria-hidden="true" className="navigation-feedback-dots"><i /><i /><i /></span><span>جارٍ التحميل</span><span aria-hidden="true" className="navigation-feedback-line" /></div>;
 }
