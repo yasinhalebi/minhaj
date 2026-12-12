@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ar" dir="rtl" className={`${alexandria.variable} min-h-full`}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} min-h-full`} suppressHydrationWarning>
       <body><KeyboardShortcuts /><Suspense fallback={null}><NavigationFeedback /></Suspense>{children}</body>
     </html>
   );

@@ -3,7 +3,8 @@
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Eye, EyeOff, KeyRound, LoaderCircle, Mail } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, KeyRound, Mail } from "lucide-react";
+import { LoadingDots } from "@/components/loading-dots";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export function ForgotPasswordForm() {
@@ -29,7 +30,7 @@ export function ForgotPasswordForm() {
     <label className="admin-field"><span>البريد الإلكتروني</span><span className="admin-input-wrap"><Mail aria-hidden="true" size={18} /><input autoComplete="email" dir="ltr" name="email" placeholder="name@example.com" required type="email" /></span></label>
     {error ? <p aria-live="polite" className="admin-form-error">{error}</p> : null}
     {message ? <p aria-live="polite" className="admin-success-banner"><Check aria-hidden="true" size={17} />{message}</p> : null}
-    <button className="admin-button admin-button-primary admin-login-submit" disabled={pending} type="submit">{pending ? <LoaderCircle className="admin-spinner" size={17} /> : <ArrowLeft size={17} />}إرسال رابط الاستعادة</button>
+    <button className="admin-button admin-button-primary admin-login-submit" disabled={pending} type="submit">{pending ? <LoadingDots /> : <ArrowLeft size={17} />}إرسال رابط الاستعادة</button>
   </form>;
 }
 
@@ -70,13 +71,13 @@ export function ResetPasswordForm() {
     });
   }
 
-  if (!ready) return <div className="admin-reset-wait">{error || "نتحقق من رابط الاستعادة…"}{error ? <Link href="/admin/forgot-password">اطلب رابطًا جديدًا</Link> : <LoaderCircle className="admin-spinner" size={18} />}</div>;
+  if (!ready) return <div className="admin-reset-wait">{error || "نتحقق من رابط الاستعادة…"}{error ? <Link href="/admin/forgot-password">اطلب رابطًا جديدًا</Link> : <LoadingDots />}</div>;
 
   return <form action={submit} className="admin-login-form">
     <label className="admin-field"><span>كلمة المرور الجديدة</span><span className="admin-input-wrap"><KeyRound aria-hidden="true" size={18} /><input autoComplete="new-password" dir="ltr" minLength={10} name="password" placeholder="10 أحرف على الأقل" required type={showPassword ? "text" : "password"} /><button aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"} className="admin-password-toggle" onClick={() => setShowPassword(!showPassword)} type="button">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
     <label className="admin-field"><span>تأكيد كلمة المرور</span><span className="admin-input-wrap"><KeyRound aria-hidden="true" size={18} /><input autoComplete="new-password" dir="ltr" minLength={10} name="confirm" placeholder="أعد كتابة كلمة المرور" required type={showPassword ? "text" : "password"} /></span></label>
     {error ? <p aria-live="polite" className="admin-form-error">{error}</p> : null}
     {message ? <p aria-live="polite" className="admin-success-banner"><Check aria-hidden="true" size={17} />{message}</p> : null}
-    <button className="admin-button admin-button-primary admin-login-submit" disabled={pending} type="submit">{pending ? <LoaderCircle className="admin-spinner" size={17} /> : <ArrowLeft size={17} />}حفظ كلمة المرور</button>
+    <button className="admin-button admin-button-primary admin-login-submit" disabled={pending} type="submit">{pending ? <LoadingDots /> : <ArrowLeft size={17} />}حفظ كلمة المرور</button>
   </form>;
 }

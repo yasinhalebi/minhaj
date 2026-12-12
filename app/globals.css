@@ -1159,8 +1159,6 @@ a:focus-visible {
 .admin-import-policy > svg { flex: 0 0 auto; margin-block-start: 2px; color: #4c9a75; }
 .admin-import-policy p { margin: 0; font-size: 9px; line-height: 1.9; }
 .admin-import-policy strong { color: #40574a; }
-.admin-spinner { animation: admin-spin .9s linear infinite; }
-@keyframes admin-spin { to { transform: rotate(360deg); } }
 .admin-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .admin-topic-card { display: grid; align-content: start; gap: 13px; padding: 18px; border: 1px solid #e7eeea; border-radius: 16px; background: #fff; }
 .admin-topic-card-heading { display: flex; align-items: center; justify-content: space-between; color: #167b5a; }
@@ -1267,10 +1265,10 @@ a:focus-visible {
 }
 
 .navigation-feedback { position: fixed; z-index: 1000; inset-block-start: 14px; inset-inline-start: 50%; display: flex; min-height: 38px; align-items: center; gap: 9px; padding: 0 15px; transform: translateX(-50%); overflow: hidden; border: 1px solid rgb(255 255 255 / 16%); border-radius: 99px; background: linear-gradient(110deg, rgb(8 31 23 / 96%), rgb(16 55 40 / 95%)); box-shadow: 0 9px 28px rgb(5 24 16 / 25%); color: #f3fff8; font-size: 10px; backdrop-filter: blur(14px); animation: navigation-feedback-in 140ms ease-out both; }
-.navigation-feedback-dots { display: inline-flex; align-items: center; gap: 3px; height: 14px; }
-.navigation-feedback-dots i { display: block; width: 4px; height: 4px; border-radius: 50%; background: #8af0c5; animation: navigation-dot-bounce 700ms ease-in-out infinite alternate; }
-.navigation-feedback-dots i:nth-child(2) { animation-delay: 120ms; }
-.navigation-feedback-dots i:nth-child(3) { animation-delay: 240ms; }
+.loading-dots { display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; gap: 3px; }
+.loading-dots i { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: navigation-dot-bounce 700ms ease-in-out infinite alternate; }
+.loading-dots i:nth-child(2) { animation-delay: 120ms; }
+.loading-dots i:nth-child(3) { animation-delay: 240ms; }
 .navigation-feedback-line { position: absolute; inset-block-end: 0; inset-inline-start: -35%; width: 35%; height: 2px; background: linear-gradient(90deg, transparent, #75e2b8, transparent); animation: navigation-feedback-line 1.2s ease-in-out infinite; }
 @keyframes navigation-feedback-in { from { opacity: 0; translate: 0 -5px; } to { opacity: 1; translate: 0 0; } }
 @keyframes navigation-feedback-line { to { inset-inline-start: 100%; } }
@@ -1280,7 +1278,7 @@ a,button { transition-property: color, background-color, border-color, box-shado
 
 @media (prefers-reduced-motion: reduce) {
   .navigation-feedback { animation: none; }
-  .navigation-feedback-dots i,.navigation-feedback-line { animation: none; }
+  .navigation-feedback-line { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2131,6 +2129,9 @@ a,button { transition-property: color, background-color, border-color, box-shado
 @media (hover: hover) and (pointer: fine) {
   :hover,
   :hover * {
+    transition-property: all !important;
+    transition-duration: 180ms !important;
+    transition-timing-function: ease !important;
     transition-delay: 180ms !important;
   }
 }
@@ -2138,6 +2139,7 @@ a,button { transition-property: color, background-color, border-color, box-shado
 @media (prefers-reduced-motion: reduce) {
   :hover,
   :hover * {
+    transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
 }

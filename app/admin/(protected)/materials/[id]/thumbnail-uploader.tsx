@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, ImagePlus, LoaderCircle, Upload } from "lucide-react";
+import { Check, ImagePlus, Upload } from "lucide-react";
 import { saveMaterialThumbnail } from "@/app/admin/actions";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { LoadingDots } from "@/components/loading-dots";
 
 const acceptedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 const maxBytes = 10 * 1024 * 1024;
@@ -47,7 +48,7 @@ export function ThumbnailUploader({ materialId, currentUrl }: { materialId: stri
         <div className="admin-thumbnail-preview">{preview ? <img alt="معاينة غلاف المادة" src={preview} /> : <span><ImagePlus aria-hidden="true" size={25} />لا توجد صورة</span>}</div>
         <form action={upload} className="admin-thumbnail-form">
           <label className="admin-field"><span>اختر صورة جديدة</span><input accept="image/jpeg,image/png,image/webp,image/avif" name="thumbnail" required type="file" /></label>
-          <button className="admin-button admin-button-primary" disabled={pending} type="submit">{pending ? <LoaderCircle className="admin-spinner" size={17} /> : <Upload aria-hidden="true" size={17} />}{pending ? "جارٍ الرفع…" : "رفع وتحديث الغلاف"}</button>
+          <button className="admin-button admin-button-primary" disabled={pending} type="submit">{pending ? <LoadingDots /> : <Upload aria-hidden="true" size={17} />}{pending ? "جارٍ الرفع…" : "رفع وتحديث الغلاف"}</button>
           {error ? <p aria-live="polite" className="admin-form-error">{error}</p> : null}
           {message ? <p aria-live="polite" className="admin-upload-success"><Check aria-hidden="true" size={16} />{message}</p> : null}
         </form>
